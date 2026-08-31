@@ -3,7 +3,7 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 export const predictionApi = createApi({
   reducerPath: "predictionApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: "http://localhost:8001/api/v4",
+    baseUrl: import.meta.env.VITE_AI_URL || "http://localhost:8001/api/v4",
   }),
   endpoints: (builder) => ({
     getDropoutPrediction: builder.mutation({
@@ -16,6 +16,4 @@ export const predictionApi = createApi({
   }),
 });
 
-export const {
-  useGetDropoutPredictionMutation,
-} = predictionApi;
+export const { useGetDropoutPredictionMutation } = predictionApi;
