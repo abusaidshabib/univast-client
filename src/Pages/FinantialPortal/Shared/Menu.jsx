@@ -1,9 +1,10 @@
-import { Link, NavLink } from "react-router-dom";
+import { useContext } from "react";
 import { AiOutlineLogout } from "react-icons/ai";
-import { BiUser } from "react-icons/bi";
+import { BsCashCoin } from "react-icons/bs";
 import { GoBook } from "react-icons/go";
 import { MdOutlineDashboardCustomize } from "react-icons/md";
-import { useContext } from "react";
+import { PiGear } from "react-icons/pi";
+import { Link, NavLink } from "react-router-dom";
 import { AuthContext } from "../../../Context/UserContext";
 
 const Menu = () => {
@@ -28,22 +29,28 @@ const Menu = () => {
       </div>
       <div className="">
         <ul className="grid d-side-bar gap-6 place-content-center">
-          <li className="">
-            <NavLink to="/enroll/home" className="flex gap-3">
+          <li>
+            <NavLink to="/financial" className="flex gap-3">
               <MdOutlineDashboardCustomize className="text-2xl" />
               <p className="font-semibold">Home</p>
             </NavLink>
           </li>
-          <li className="">
-            <NavLink to="/enroll/studentEnroll" className="flex gap-3">
-              <BiUser className="text-2xl" />
-              <p className="font-semibold">Applications</p>
+          <li>
+            <NavLink to="/financial/fees" className="flex gap-3">
+              <GoBook className="text-2xl" />
+              <p className="font-semibold">Fee Structure</p>
             </NavLink>
           </li>
-          <li className="">
-            <NavLink to="/enroll/teacherEnroll" className="flex gap-3">
-              <GoBook className="text-2xl" />
-              <p className="font-semibold">Add Teacher</p>
+          <li>
+            <NavLink to="/financial/payroll" className="flex gap-3">
+              <BsCashCoin className="text-2xl" />
+              <p className="font-semibold">Payroll</p>
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/control-panel" className="flex gap-3">
+              <PiGear className="text-2xl" />
+              <p className="font-semibold">Control Panel</p>
             </NavLink>
           </li>
         </ul>
