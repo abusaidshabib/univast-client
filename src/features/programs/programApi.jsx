@@ -7,8 +7,9 @@ const programApi = createApi({
   tagTypes: ["PROGRAMS"],
   endpoints: (builder) => ({
     getPrograms: builder.query({
-      query: () => ({
+      query: (params = {}) => ({
         url: "/programs",
+        params,
       }),
       providesTags: ["PROGRAMS"],
     }),

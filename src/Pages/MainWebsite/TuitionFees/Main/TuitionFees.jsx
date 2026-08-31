@@ -1,7 +1,10 @@
 import { useGetFeesQuery } from "../../../../features/finance/financeApi";
 import { formatMoney, groupFeesByProgram } from "../../../../utils/finance";
+import UseTitle from "../../../../Hooks/UseTItle/UseTitle";
+import FilledButton from "../../../../Components/Buttons/FilledButton";
 
 const TuitionFees = () => {
+  UseTitle("Tuition Fees");
   const { data } = useGetFeesQuery();
   const programs = groupFeesByProgram(data?.data);
 
@@ -58,6 +61,9 @@ const TuitionFees = () => {
       ) : (
         <p className="text-gray-500">Tuition fees will appear once published.</p>
       )}
+      <div className="pt-10">
+        <FilledButton link="/admission/online/general" text="Apply Online" />
+      </div>
     </div>
   );
 };

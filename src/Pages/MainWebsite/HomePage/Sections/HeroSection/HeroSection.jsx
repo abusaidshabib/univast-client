@@ -33,7 +33,7 @@ const HeroSection = () => {
           <li>
             <Link
               className="px-5 py-2 transition bg-primary-orange text-primary-white font-semibold hover:bg-primary-white hover:text-primary-gray w-full block"
-              to="/"
+              to="/bachelor"
             >
               Bachelor
             </Link>
@@ -41,7 +41,7 @@ const HeroSection = () => {
           <li>
             <Link
               className="px-5 py-2 transition bg-primary-orange text-primary-white font-semibold hover:bg-primary-white hover:text-primary-gray w-full block"
-              to="/"
+              to="/master"
             >
               Master
             </Link>
@@ -49,7 +49,7 @@ const HeroSection = () => {
           <li>
             <Link
               className="px-5 py-2 transition bg-primary-orange text-primary-white font-semibold hover:bg-primary-white hover:text-primary-gray w-full block"
-              to="/"
+              to="/mba"
             >
               Mba
             </Link>
@@ -57,7 +57,7 @@ const HeroSection = () => {
           <li>
             <Link
               className="px-5 py-2 transition bg-primary-orange text-primary-white font-semibold hover:bg-primary-white hover:text-primary-gray w-full block"
-              to="/"
+              to="/phd"
             >
               Phd
             </Link>
@@ -65,7 +65,7 @@ const HeroSection = () => {
           <li>
             <Link
               className="px-5 py-2 transition bg-primary-orange text-primary-white font-semibold hover:bg-primary-white hover:text-primary-gray w-full block"
-              to="/"
+              to="/academics"
             >
               Programs
             </Link>
@@ -73,7 +73,7 @@ const HeroSection = () => {
           <li>
             <Link
               className="px-5 py-2 transition bg-primary-orange text-primary-white font-semibold hover:bg-primary-white hover:text-primary-gray w-full block"
-              to="/"
+              to="/admission"
             >
               International
             </Link>

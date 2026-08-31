@@ -2,6 +2,7 @@ import SecondaryButton from "../../../../../Components/Buttons/SecondaryButton";
 import SecondarySmall from "../../../../../Components/Buttons/SecondarySmall";
 import { useGetNoticesQuery } from "../../../../../features/notice/noticeApi";
 import { convertDate } from "../../../../../utils/ConvertDate";
+import { Link } from "react-router-dom";
 
 const EventNews = () => {
   const { data: notices } = useGetNoticesQuery();
@@ -35,7 +36,12 @@ const EventNews = () => {
           ))}
         </div>
         <div className="col-span-4 max-h-[calc(100vh-10px)] overflow-y-scroll">
-          <p className="text-2xl font-semibold text-left pt-5">All notice</p>
+          <p className="text-2xl font-semibold text-left pt-5">
+            All notice{" "}
+            <Link className="text-base text-secondary-blue normal-case" to="/notices">
+              View all
+            </Link>
+          </p>
           {notices?.data?.map((notice, index) => (
             <div key={index} className="grid text-left py-5">
               <p className="font-bold text-lg">{notice.title}</p>

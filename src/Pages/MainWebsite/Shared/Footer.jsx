@@ -18,38 +18,61 @@ const Footer = () => {
           </span>
         </Link>
         <p className="pt-2 font-serif text-p-white text-base">
-          Nyenrode Business Universiteit was founded in 1946. Ever since, we
-          have focused on creating a sustainable future by shaping, educating
-          and moving people to become responsible leaders.
+          UNIVAST University educates students for professional and academic
+          careers through undergraduate programs, applied research, and a
+          residential campus community.
         </p>
       </div>
       <div>
         <p className="text-xl uppercase font-semibold text-left">Programs</p>
         <ul className="list-none pt-3 text-base">
-          <li className="hover:text-accent-500">- Bachelor</li>
-          <li className="hover:text-accent-500">- Master</li>
-          <li className="hover:text-accent-500">- MBA</li>
-          <li className="hover:text-accent-500">- Executive Education</li>
-          <li className="hover:text-accent-500">- In company</li>
+          <li className="hover:text-accent-blue">
+            <Link to="/bachelor">- Bachelor</Link>
+          </li>
+          <li className="hover:text-accent-blue">
+            <Link to="/master">- Master</Link>
+          </li>
+          <li className="hover:text-accent-blue">
+            <Link to="/mba">- MBA</Link>
+          </li>
+          <li className="hover:text-accent-blue">
+            <Link to="/phd">- PhD</Link>
+          </li>
+          <li className="hover:text-accent-blue">
+            <Link to="/academics">- All programs</Link>
+          </li>
         </ul>
       </div>
       <div>
         <p className="text-xl uppercase font-semibold text-left">Contact</p>
         <p className="text-base text-primary-white pt-3">
-          {" "}
-          190 NE 12th St, Moore, Oklahoma, United States
+          123 University Road, Dhaka, Bangladesh
         </p>
-        <p className="text-base text-primary-white"> +12 346 29 1211</p>
-        <p className="text-base text-primary-white"> univast@gmail.com</p>
+        <p className="text-base text-primary-white">+880 1234 567 890</p>
+        <p className="text-base text-primary-white">univast@gmail.com</p>
+        <p className="pt-3">
+          <Link className="underline" to="/contact">
+            Contact page
+          </Link>
+        </p>
       </div>
       <div>
         <p className="text-xl uppercase font-semibold text-left">Main Pages</p>
         <ul className="list-none pt-3 text-base">
-          <li className="hover:text-accent-500">- Home</li>
-          <li className="hover:text-accent-500">- About</li>
-          <li className="hover:text-accent-500">- Contact</li>
-          <li className="hover:text-accent-500">
-            <Link to='/applyforlecturer/online/personal'>- Become A Lecturer</Link>
+          <li className="hover:text-accent-blue">
+            <Link to="/">- Home</Link>
+          </li>
+          <li className="hover:text-accent-blue">
+            <Link to="/about">- About</Link>
+          </li>
+          <li className="hover:text-accent-blue">
+            <Link to="/contact">- Contact</Link>
+          </li>
+          <li className="hover:text-accent-blue">
+            <Link to="/tuition-fees">- Tuition Fees</Link>
+          </li>
+          <li className="hover:text-accent-blue">
+            <Link to="/applyforlecturer/online/personal">- Become A Lecturer</Link>
           </li>
         </ul>
       </div>

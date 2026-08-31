@@ -8,6 +8,15 @@ import { AuthContext } from "../../../Context/UserContext";
 const Navbar = () => {
   const [menu, setMenu] = useState(false);
   const { user } = useContext(AuthContext);
+  const portalHref = !user
+    ? "/login"
+    : user.role === "admin"
+    ? "/control-panel"
+    : user.role === "applicant"
+    ? "/applicant"
+    : user.role === "faculty"
+    ? "/teacher/home"
+    : `/${user.role}/home`;
   return (
     <div className="grid grid-cols-2 bg-secondary-blue h-20 px-20 sticky top-0 z-50 font-sans">
       <Link to="/" className="flex items-center cursor-pointer">
@@ -79,16 +88,24 @@ const Navbar = () => {
                 </Link>
               </li>
               <li className="cursor-pointer hover:underline hover:text-primary-white underline-offset-[12px] transition">
-                Academics
+                <Link onClick={() => setMenu(false)} to="/academics">
+                  Academics
+                </Link>
               </li>
               <li className="cursor-pointer hover:underline hover:text-primary-white underline-offset-[12px] transition">
-                Research
+                <Link onClick={() => setMenu(false)} to="/research">
+                  Research
+                </Link>
               </li>
               <li className="cursor-pointer hover:underline hover:text-primary-white underline-offset-[12px] transition">
-                Campus
+                <Link onClick={() => setMenu(false)} to="/campus">
+                  Campus
+                </Link>
               </li>
               <li className="cursor-pointer hover:underline hover:text-primary-white underline-offset-[12px] transition">
-                About
+                <Link onClick={() => setMenu(false)} to="/about">
+                  About
+                </Link>
               </li>
               {/* <li className="cursor-pointer hover:underline hover:text-primary-white underline-offset-[12px] transition">
                 <Link onClick={() => setMenu(false)} to="/control-panel">
@@ -98,7 +115,7 @@ const Navbar = () => {
               <li className="cursor-pointer hover:underline text-secondary-400 hover:text-secondary-500 underline-offset-[12px] transition">
                 <Link
                   onClick={() => setMenu(false)}
-                  to={user ? `/${user?.role}/home` : "/login"}
+                  to={portalHref}
                 >
                   Online Portal
                 </Link>

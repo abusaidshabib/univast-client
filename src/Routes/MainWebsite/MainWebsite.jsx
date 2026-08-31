@@ -16,6 +16,13 @@ import LecturerPersonalInfo from "../../Pages/MainWebsite/LecturerApplication/Se
 import LecturerPublicationInfo from "../../Pages/MainWebsite/LecturerApplication/Sections/LecturerPublicationInfo";
 import SingleNotice from "../../Pages/MainWebsite/SingleNotice/SingleNotice";
 import TuitionFees from "../../Pages/MainWebsite/TuitionFees/Main/TuitionFees";
+import ProgramsCatalog from "../../Pages/MainWebsite/Academics/ProgramsCatalog";
+import SingleProgram from "../../Pages/MainWebsite/SingleProgram/Main/SingleProgram";
+import AboutPage from "../../Pages/MainWebsite/About/Main/AboutPage";
+import ResearchPage from "../../Pages/MainWebsite/Research/Main/ResearchPage";
+import CampusPage from "../../Pages/MainWebsite/Campus/Main/CampusPage";
+import ContactPage from "../../Pages/MainWebsite/Contact/Main/ContactPage";
+import NoticesPage from "../../Pages/MainWebsite/Notices/Main/NoticesPage";
 
 const MainWebsite = [
   {
@@ -47,8 +54,48 @@ const MainWebsite = [
         element: <SingleNotice />,
       },
       {
+        path: "/notices",
+        element: <NoticesPage />,
+      },
+      {
+        path: "/academics",
+        element: <ProgramsCatalog kind="all" />,
+      },
+      {
         path: "/bachelor",
-        // element: 
+        element: <ProgramsCatalog kind="bachelor" />,
+      },
+      {
+        path: "/master",
+        element: <ProgramsCatalog kind="master" />,
+      },
+      {
+        path: "/mba",
+        element: <ProgramsCatalog kind="mba" />,
+      },
+      {
+        path: "/phd",
+        element: <ProgramsCatalog kind="phd" />,
+      },
+      {
+        path: "/programs/:programCode",
+        element: <SingleProgram />,
+      },
+      {
+        path: "/about",
+        element: <AboutPage />,
+      },
+      {
+        path: "/research",
+        element: <ResearchPage />,
+      },
+      {
+        path: "/campus",
+        element: <CampusPage />,
+      },
+      {
+        path: "/contact",
+        element: <ContactPage />,
       },
       {
         path: "/admission/online",

@@ -15,7 +15,7 @@ const CampusLife = () => {
           <p className="py-3 text-xl font-semibold text-accent-blue tracking-wider">
             - Yekaterina Shulgina, Harvard Griffin GSAS
           </p>
-         <UnderlinedLInk link="" text="Read about Yekaterina" icon=""/>
+         <UnderlinedLInk link="/campus" text="Campus life" icon=""/>
         </div>
         <div className="campus-image col-span-4 border-8 border-secondary-blue">
           <img

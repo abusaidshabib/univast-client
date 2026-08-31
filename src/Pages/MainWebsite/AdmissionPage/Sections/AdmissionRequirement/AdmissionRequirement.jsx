@@ -40,11 +40,14 @@ const AdmissionRequirement = () => {
           Contact
         </p>
         <p className="text-xl text-secondary-blue font-semibold font-serif">
-          Naomi Flipse & Donna Tancev
+          UNIVAST Admissions Office
         </p>
-        <p className="text-lg font-serif text-primary-700">Program advisor</p>
+        <p className="text-lg font-serif text-primary-700">Dhaka campus</p>
         <br />
-        <p className="text-xl text-primary-700">+12 345 678 912</p>
+        <p className="text-xl text-primary-700">+880 1234 567 890</p>
+        <p className="text-lg font-serif text-primary-700 pt-2">
+          univast@gmail.com
+        </p>
         <div className="pt-10">
           <UnderlinedLInk link="/tuition-fees" text="Check tuition fees" icon="" />
         </div>

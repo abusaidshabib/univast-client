@@ -1,8 +1,8 @@
 import { useContext } from "react";
-import { AuthContext } from "../../../Context/UserContext";
-import { useGetApplicationByEmailQuery } from "../../../features/application/applicationApi";
-import { useGetNoticesQuery } from "../../../features/notice/noticeApi";
-import { formatDate } from "../../../utils/finance";
+import { AuthContext } from "../../../../Context/UserContext";
+import { useGetApplicationByEmailQuery } from "../../../../features/application/applicationApi";
+import { useGetNoticesQuery } from "../../../../features/notice/noticeApi";
+import { formatDate } from "../../../../utils/finance";
 
 const statusLabel = (status) => {
   switch (status) {

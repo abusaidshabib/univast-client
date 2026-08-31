@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { convertDate } from "../../../utils/ConvertDate";
 import { useGetNoticeByIdQuery } from "../../../features/notice/noticeApi";
 
@@ -33,6 +33,11 @@ const SingleNotice = () => {
       </p>
       <p className="text-4xl font-bold text-center py-10">{notice.title}</p>
       <p className="text-base whitespace-pre-wrap">{notice.content}</p>
+      <p className="pt-10">
+        <Link className="text-secondary-blue underline" to="/notices">
+          All notices
+        </Link>
+      </p>
     </div>
   );
 };
