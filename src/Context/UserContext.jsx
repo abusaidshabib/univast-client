@@ -24,14 +24,16 @@ const UserContext = ({ children }) => {
         fetch(`${import.meta.env.VITE_SERVER_URL}/users?firebaseId=${currentUser.uid}`)
           .then((res) => res.json())
           .then((data) => {
-            // console.log(data.data.user.role);
+            if (data?.data?.token) {
+              localStorage.setItem("univast_token", data.data.token);
+            }
             setUser(data.data.user);
             setUserRole(data.data.user.role);
-            console.log(data.data.user.role);
             setLoading(false);
           })
           .catch(() => setLoading(false));
       } else {
+        localStorage.removeItem("univast_token");
         setLoading(false);
         setUser(null);
         setUserRole(null);
@@ -55,6 +57,7 @@ const UserContext = ({ children }) => {
 
   const logOut = () => {
     setLoading(true);
+    localStorage.removeItem("univast_token");
     return signOut(auth);
   };
 

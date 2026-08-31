@@ -1,10 +1,9 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQuery } from "../../app/baseQuery";
 
 export const semesterApi = createApi({
   reducerPath: "semesterApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: `${import.meta.env.VITE_SERVER_URL}`,
-  }),
+  baseQuery,
   endpoints: (builder) => ({
     getSemesters: builder.query({
       query: ({ startDate, endDate }) => ({

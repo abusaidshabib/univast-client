@@ -1,10 +1,9 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQuery } from "../../app/baseQuery";
 
 export const lecturerApplicationApi = createApi({
   reducerPath: "lecturerApplicationApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: `${import.meta.env.VITE_SERVER_URL}`,
-  }),
+  baseQuery,
   tagTypes: ["application"],
   endpoints: (builder) => ({
     getLecturerApplications: builder.query({
