@@ -14,6 +14,7 @@ import { noticeApi } from "../features/notice/noticeApi";
 import { sendEmailApi } from "../features/sendEmail/sendEmailApi";
 import { semesterApi } from "../features/semester/semesterApi";
 import { predictionApi } from "../features/student/predictionApi";
+import { scheduleApi } from "../features/schedule/scheduleApi";
 
 const store = configureStore({
   reducer: {
@@ -30,6 +31,7 @@ const store = configureStore({
     [sendEmailApi.reducerPath]: sendEmailApi.reducer,
     [semesterApi.reducerPath]: semesterApi.reducer,
     [predictionApi.reducerPath]: predictionApi.reducer,
+    [scheduleApi.reducerPath]: scheduleApi.reducer,
     application: applicationSlice,
     lecturerApplication: lecturerApplicationSlice,
   },
@@ -47,7 +49,8 @@ const store = configureStore({
       .concat(noticeApi.middleware)
       .concat(sendEmailApi.middleware)
       .concat(semesterApi.middleware)
-      .concat(predictionApi.middleware),
+      .concat(predictionApi.middleware)
+      .concat(scheduleApi.middleware),
 });
 
 export default store;

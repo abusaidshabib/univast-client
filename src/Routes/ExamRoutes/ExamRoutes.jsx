@@ -18,6 +18,10 @@ const ExamRoutes = [
         element: <ExamHome />,
       },
       {
+        path: "/exam/home",
+        element: <ExamHome />,
+      },
+      {
         path: "/exam/assign",
         element: <AssignTeacher />,
       },

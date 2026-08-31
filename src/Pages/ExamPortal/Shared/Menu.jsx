@@ -2,8 +2,10 @@ import { useContext } from "react";
 import { AiOutlineLogout } from "react-icons/ai";
 import { BiUser } from "react-icons/bi";
 import { MdOutlineDashboardCustomize } from "react-icons/md";
+import { GoBook } from "react-icons/go";
 import { Link, NavLink } from "react-router-dom";
 import { AuthContext } from "../../../Context/UserContext";
+import { PiGear } from "react-icons/pi";
 
 const Menu = () => {
   const { logOut } = useContext(AuthContext);
@@ -27,16 +29,28 @@ const Menu = () => {
       </div>
       <div className="">
         <ul className="grid d-side-bar gap-6 place-content-center">
-          <li className="">
-            <NavLink to="/admin/home" className="flex gap-3">
+          <li>
+            <NavLink to="/exam" className="flex gap-3">
               <MdOutlineDashboardCustomize className="text-2xl" />
               <p className="font-semibold">Home</p>
             </NavLink>
           </li>
-          <li className="">
-            <NavLink to="/admin/Application" className="flex gap-3">
+          <li>
+            <NavLink to="/exam/sheduleexam" className="flex gap-3">
+              <GoBook className="text-2xl" />
+              <p className="font-semibold">Schedule Exam</p>
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/exam/assign" className="flex gap-3">
               <BiUser className="text-2xl" />
-              <p className="font-semibold">Applications</p>
+              <p className="font-semibold">Assign Invigilator</p>
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/control-panel" className="flex gap-3">
+              <PiGear className="text-2xl" />
+              <p className="font-semibold">Control Panel</p>
             </NavLink>
           </li>
         </ul>

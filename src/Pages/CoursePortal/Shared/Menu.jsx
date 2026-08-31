@@ -54,6 +54,12 @@ const Menu = () => {
             </NavLink>
           </li>
           <li className="">
+            <NavLink to="/course/courseSheduling" className="flex gap-3">
+              <GoBook className="text-2xl" />
+              <p className="font-semibold">Scheduling</p>
+            </NavLink>
+          </li>
+          <li className="">
             <NavLink to="/control-panel" className="flex gap-3">
               <PiGear className="text-2xl" />
               <p className="font-semibold">Control Panel</p>
