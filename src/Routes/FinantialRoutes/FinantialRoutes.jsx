@@ -1,10 +1,15 @@
 import FinantialDashboard from "../../Layouts/FinantialDashboard";
 import FinantialHome from "../../Pages/FinantialPortal/FinantialHome/Main/FinantialHome";
+import AdminRoute from "../PrivateRoutes/AdminRoute";
 
 const FinantialRoutes = [
   {
     path: "/financial",
-    element: <FinantialDashboard />,
+    element: (
+      <AdminRoute>
+        <FinantialDashboard />
+      </AdminRoute>
+    ),
     children: [
       {
         path: "/financial",

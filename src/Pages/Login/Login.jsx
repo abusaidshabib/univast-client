@@ -4,31 +4,8 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-hot-toast";
 
 const Login = () => {
-  const { logIn, user, userRole } = useContext(AuthContext);
+  const { logIn, resetPassword, user, userRole } = useContext(AuthContext);
   const navigate = useNavigate();
-  console.log(user, userRole);
-
-  useEffect(() => {
-    if (user && (userRole === "student" || userRole === "teacher")) {
-      navigate(`/${userRole}/home`);
-    } else if (user && userRole === "admin") {
-      navigate("/control-panel");
-    }
-  }, [user, userRole]);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const form = e.target;
-    const email = form.email.value;
-    const password = form.password.value;
-    console.log({ email, password });
-    logIn(email, password)
-      .then((data) => {
-        console.log(data);
-        form.reset();
-      })
-      .catch((error) => toast.error(error.message));
-  };
 
   const tabs = [
     {
@@ -52,8 +29,47 @@ const Login = () => {
   ];
 
   const [activeTab, setTab] = useState(tabs[0]);
+  const [email, setEmail] = useState(tabs[0].email);
+  const [password, setPassword] = useState(tabs[0].password);
+  const [resetting, setResetting] = useState(false);
 
-  console.log("activeTab", tabs[activeTab]);
+  useEffect(() => {
+    if (user && (userRole === "student" || userRole === "teacher")) {
+      navigate(`/${userRole}/home`);
+    } else if (user && userRole === "admin") {
+      navigate("/control-panel");
+    }
+  }, [user, userRole, navigate]);
+
+  const handleTabChange = (tab) => {
+    setTab(tab);
+    setEmail(tab.email);
+    setPassword(tab.password);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    logIn(email, password)
+      .then(() => {
+        toast.success("Logged in successfully");
+      })
+      .catch((error) => toast.error(error.message));
+  };
+
+  const handleForgotPassword = (e) => {
+    e.preventDefault();
+    if (!email) {
+      toast.error("Enter your email address first");
+      return;
+    }
+    setResetting(true);
+    resetPassword(email)
+      .then(() => {
+        toast.success("Password reset email sent. Check your inbox.");
+      })
+      .catch((error) => toast.error(error.message))
+      .finally(() => setResetting(false));
+  };
 
   return (
     <div className="min-h-[calc(100vh-80px)] grid place-items-center">
@@ -85,7 +101,7 @@ const Login = () => {
               {tabs?.map((tab) => (
                 <li
                   key={tab.key}
-                  onClick={() => setTab(tab)}
+                  onClick={() => handleTabChange(tab)}
                   className={`py-1 cursor-pointer w-full text-center ${
                     activeTab.key === tab.key
                       ? "border-b-2 border-accent-blue font-semibold"
@@ -106,7 +122,8 @@ const Login = () => {
                 name="email"
                 placeholder="Email Address"
                 aria-label="Email Address"
-                value={activeTab.email}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
               />
             </div>
 
@@ -117,14 +134,20 @@ const Login = () => {
                 name="password"
                 placeholder="Password"
                 aria-label="Password"
-                value={activeTab.password}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
               />
             </div>
 
             <div className="flex items-center justify-between mt-4">
-              <a href="#" className="text-sm text-gray-600 hover:text-gray-500">
-                Forget Password?
-              </a>
+              <button
+                type="button"
+                onClick={handleForgotPassword}
+                disabled={resetting}
+                className="text-sm text-gray-600 hover:text-gray-500 disabled:opacity-60"
+              >
+                {resetting ? "Sending..." : "Forget Password?"}
+              </button>
 
               <button
                 type="submit"

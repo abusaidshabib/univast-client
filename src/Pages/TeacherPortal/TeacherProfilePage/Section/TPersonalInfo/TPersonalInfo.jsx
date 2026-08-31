@@ -1,14 +1,26 @@
 /* eslint-disable react/no-unescaped-entities */
 import { useContext } from "react";
+import { toast } from "react-hot-toast";
 import { AuthContext } from "../../../../../Context/UserContext";
 import { useGetTeacherByEmailQuery } from "../../../../../features/teacher/teacherApi";
 import { convertDate } from "../../../../../utils/ConvertDate";
 
 const TPersonalInfo = () => {
-  const { user } = useContext(AuthContext);
+  const { user, resetPassword } = useContext(AuthContext);
   const { data } = useGetTeacherByEmailQuery(user?.email);
 
   const teacherData = data?.data[0]
+
+  const handleResetPassword = () => {
+    const emailAddress = teacherData?.personal?.email || user?.email;
+    if (!emailAddress) {
+      toast.error("No email found for this account");
+      return;
+    }
+    resetPassword(emailAddress)
+      .then(() => toast.success("Password reset email sent. Check your inbox."))
+      .catch((error) => toast.error(error.message));
+  };
 
     // eslint-disable-next-line no-unsafe-optional-chaining
     const {
@@ -26,12 +38,16 @@ const TPersonalInfo = () => {
       nationality,
       country,
       // eslint-disable-next-line no-unsafe-optional-chaining
-    } = teacherData?.personal;
+    } = teacherData?.personal || {};
     return (
       <div className="flex gap-10">
         <div>
           <img className="border-2 p-2 w-56 mb-3" src={image} alt="" />
-          <button className="w-full bg-primary-200 py-2 font-medium">
+          <button
+            type="button"
+            onClick={handleResetPassword}
+            className="w-full bg-primary-200 py-2 font-medium"
+          >
             Reset Password
           </button>
         </div>
