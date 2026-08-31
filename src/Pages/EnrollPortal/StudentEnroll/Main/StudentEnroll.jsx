@@ -1,10 +1,11 @@
 import {
   useDeleteApplicationMutation,
   useGetApplicationsQuery,
+  useUpdateApplicationMutation,
 } from "../../../../features/application/applicationApi";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import { AiOutlineEye } from "react-icons/ai";
-import { IoMdCheckmark } from "react-icons/io";
+import { IoMdCheckmark, IoMdClose } from "react-icons/io";
 import { Link } from "react-router-dom";
 import { usePostStudentMutation } from "../../../../features/student/studentApi";
 import { useEffect } from "react";
@@ -19,9 +20,11 @@ const StudentEnroll = () => {
     usePostStudentMutation();
   const [enrollCourse] = useStudentEnrollCourseMutation();
   const [deleteApplication] = useDeleteApplicationMutation();
+  const [updateApplication] = useUpdateApplicationMutation();
   const [postUser] = usePostUserMutation();
-  const applications = data?.data;
-  console.log(applications);
+  const applications = (Array.isArray(data?.data) ? data.data : []).filter(
+    (app) => app.status !== "accepted"
+  );
 
   const [sendEmail] = useSendEmailMutation();
 
@@ -121,7 +124,10 @@ const StudentEnroll = () => {
         };
         console.log(userData);
         await postUser(userData);
-        await deleteApplication(email);
+        await updateApplication({
+          email,
+          data: { status: "accepted" },
+        });
         await sendEmail(emailData);
 
         // createUser(email, password)
@@ -130,6 +136,20 @@ const StudentEnroll = () => {
         //   })
         //   .catch((error) => console.log(error));
       }
+    }
+  };
+
+  const handleReject = async (email) => {
+    const confirmation = window.confirm("Reject this application?");
+    if (!confirmation) return;
+    try {
+      await updateApplication({
+        email,
+        data: { status: "rejected" },
+      }).unwrap();
+      toast.success("Application rejected");
+    } catch (err) {
+      toast.error(err?.data?.message || "Could not reject application");
     }
   };
 
@@ -207,6 +227,13 @@ const StudentEnroll = () => {
                         Results
                       </th>
 
+                      <th
+                        scope="col"
+                        className="px-4 py-3.5 text-left rtl:text-right text-gray-500"
+                      >
+                        Status
+                      </th>
+
                       <th scope="col" className="relative py-3.5 px-4">
                         <span className="sr-only">Edit</span>
                       </th>
@@ -258,6 +285,9 @@ const StudentEnroll = () => {
                             </p>
                           ))}
                         </td>
+                        <td className="px-4 py-4 text-sm text-gray-500 whitespace-nowrap capitalize">
+                          {(app.status || "pending").replace("_", " ")}
+                        </td>
                         <td className="px-4 py-4 text-sm whitespace-nowrap">
                           <div className="flex items-center gap-x-6">
                             <button
@@ -274,6 +304,14 @@ const StudentEnroll = () => {
                             >
                               <AiOutlineEye />
                             </Link>
+                            {app.status !== "rejected" && (
+                              <button
+                                onClick={() => handleReject(app.personal.email)}
+                                className="text-gray-500 transition-colors duration-200 hover:text-red-500 focus:outline-none text-xl"
+                              >
+                                <IoMdClose />
+                              </button>
+                            )}
                             <button
                               onClick={() =>
                                 handleApprove(

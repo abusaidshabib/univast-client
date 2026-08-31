@@ -122,8 +122,8 @@ const ControlPanel = () => {
                 Financial Management
               </p>
             </Link>
-            <button disabled
-              className="cursor-not-allowed w-80 transition-all duration-300 opacity-60 bg-accent-blue/70 hover:bg-secondary-blue border-2 border-secondary-blue hover:text-p-white rounded-lg flex"
+            <Link
+              className="w-80 transition-all duration-300 bg-accent-blue/70 hover:bg-secondary-blue border-2 border-secondary-blue hover:text-p-white rounded-lg flex"
               to="/resource"
             >
               <p className="text-5xl grid place-content-center text-p-white">
@@ -134,7 +134,7 @@ const ControlPanel = () => {
               <p className="text-xl grid place-content-center font-medium">
                 HR Management
               </p>
-            </button>
+            </Link>
           </div>
         </div>
       </div>

@@ -7,8 +7,9 @@ export const noticeApi = createApi({
   tagTypes: ["notice"],
   endpoints: (builder) => ({
     getNotices: builder.query({
-      query: () => ({
+      query: (params = {}) => ({
         url: "/notice",
+        params,
       }),
       providesTags: ["notice"],
     }),
@@ -18,7 +19,27 @@ export const noticeApi = createApi({
       }),
       providesTags: ["notice"],
     }),
+    postNotice: builder.mutation({
+      query: (data) => ({
+        url: "/notice",
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: ["notice"],
+    }),
+    deleteNotice: builder.mutation({
+      query: (id) => ({
+        url: `/notice?id=${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["notice"],
+    }),
   }),
 });
 
-export const { useGetNoticesQuery, useGetNoticeByIdQuery } = noticeApi;
+export const {
+  useGetNoticesQuery,
+  useGetNoticeByIdQuery,
+  usePostNoticeMutation,
+  useDeleteNoticeMutation,
+} = noticeApi;

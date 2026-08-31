@@ -26,6 +26,12 @@ const Login = () => {
       email: "pobonsaha001@gmail.com",
       password: "teacher123",
     },
+    {
+      key: "applicant",
+      value: "Applicant",
+      email: "",
+      password: "applicant123",
+    },
   ];
 
   const [activeTab, setTab] = useState(tabs[0]);
@@ -38,6 +44,8 @@ const Login = () => {
       navigate(`/${userRole}/home`);
     } else if (user && userRole === "admin") {
       navigate("/control-panel");
+    } else if (user && userRole === "applicant") {
+      navigate("/applicant");
     }
   }, [user, userRole, navigate]);
 
@@ -97,7 +105,7 @@ const Login = () => {
           <p className="mt-1 text-center text-gray-500">Login to your portal</p>
 
           <div className="my-3">
-            <ul className="grid grid-cols-3 place-items-center text-gray-600">
+            <ul className="grid grid-cols-4 place-items-center text-gray-600">
               {tabs?.map((tab) => (
                 <li
                   key={tab.key}

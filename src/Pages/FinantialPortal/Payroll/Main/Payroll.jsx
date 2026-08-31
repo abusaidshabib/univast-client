@@ -7,7 +7,7 @@ import {
 } from "../../../../features/finance/financeApi";
 import { formatDate, formatMoney } from "../../../../utils/finance";
 
-const Payroll = () => {
+const Payroll = ({ title = "Payroll" }) => {
   const { data } = useGetPayrollQuery();
   const { data: teachers } = useGetTeachersQuery();
   const [postPayroll, { isLoading }] = usePostPayrollMutation();
@@ -53,7 +53,7 @@ const Payroll = () => {
   return (
     <div className="min-h-[calc(100vh-80px)] w-full bg-gray-200 p-5 font-sans text-gray-900">
       <div className="p-10 bg-white rounded-md grid gap-10">
-        <h2 className="text-4xl font-semibold">Payroll</h2>
+        <h2 className="text-4xl font-semibold">{title}</h2>
 
         <form onSubmit={handleSubmit} className="grid grid-cols-3 gap-6">
           <div>

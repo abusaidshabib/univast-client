@@ -1,13 +1,8 @@
 import { Link, NavLink } from "react-router-dom";
 import { AiOutlineLogout } from "react-icons/ai";
-import { BiUser } from "react-icons/bi";
-import { GoBook } from "react-icons/go";
-import { BsCalendar2Check } from "react-icons/bs";
-import { FaRegMoneyBillAlt } from "react-icons/fa";
 import { MdOutlineDashboardCustomize } from "react-icons/md";
 import { useContext } from "react";
 import { AuthContext } from "../../../Context/UserContext";
-import { PiGear } from "react-icons/pi";
 
 const Menu = () => {
   const { logOut } = useContext(AuthContext);
@@ -32,40 +27,10 @@ const Menu = () => {
       </div>
       <div className="">
         <ul className="grid d-side-bar gap-6 place-content-center">
-          <li className="">
-            <NavLink to="/teacher/home" className="flex gap-3">
+          <li>
+            <NavLink to="/applicant" className="flex gap-3">
               <MdOutlineDashboardCustomize className="text-2xl" />
-              <p className="font-semibold">Home</p>
-            </NavLink>
-          </li>
-          <li className="">
-            <NavLink to="/teacher/profile/personal" className="flex gap-3">
-              <BiUser className="text-2xl" />
-              <p className="font-semibold">Profile</p>
-            </NavLink>
-          </li>
-          <li className="">
-            <NavLink to="/teacher/courses" className="flex gap-3">
-              <GoBook className="text-2xl" />
-              <p className="font-semibold">Courses</p>
-            </NavLink>
-          </li>
-          <li className="">
-            <NavLink to="/teacher/attendance" className="flex gap-3">
-              <BsCalendar2Check className="text-2xl" />
-              <p className="font-semibold">Attendance</p>
-            </NavLink>
-          </li>
-          <li className="">
-            <NavLink to="/teacher/finance" className="flex gap-3">
-              <FaRegMoneyBillAlt className="text-2xl" />
-              <p className="font-semibold">Financial</p>
-            </NavLink>
-          </li>
-          <li className="">
-            <NavLink to="/control-panel" className="flex gap-3">
-              <PiGear className="text-2xl" />
-              <p className="font-semibold">Control Panel</p>
+              <p className="font-semibold">Application</p>
             </NavLink>
           </li>
         </ul>
@@ -75,7 +40,7 @@ const Menu = () => {
         className="flex items-center gap-3 mb-10 cursor-pointer hover:text-red-500"
       >
         <AiOutlineLogout className="text-2xl" />
-        <button>Sign out</button>
+        <button type="button">Sign out</button>
       </div>
     </div>
   );

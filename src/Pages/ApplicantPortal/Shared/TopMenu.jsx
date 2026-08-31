@@ -9,7 +9,7 @@ const TopMenu = () => {
       <div className="flex justify-center">
         <p>
           <span className="text-lg uppercase tracking-widest leading-none text-secondary-blue font-bold">
-            Teacher portal
+            Applicant portal
           </span>
         </p>
       </div>
@@ -17,15 +17,15 @@ const TopMenu = () => {
         <li>
           <Link className="relative">
             <HiOutlineMail className="" />
-            <span className="absolute animate-ping w-3 h-3 bg-setext-secondary-orange rounded-full -top-1 -right-1"></span>
-            <span className="absolute w-3 h-3 bg-setext-secondary-orange rounded-full -top-1 -right-1"></span>
+            <span className="absolute animate-ping w-3 h-3 bg-secondary-orange rounded-full -top-1 -right-1"></span>
+            <span className="absolute w-3 h-3 bg-secondary-orange rounded-full -top-1 -right-1"></span>
           </Link>
         </li>
-        <li className="">
+        <li>
           <Link className="relative">
             <IoNotificationsSharp className="" />
-            <span className="absolute animate-ping w-3 h-3 bg-setext-secondary-orange rounded-full -top-1 -right-1"></span>
-            <span className="absolute w-3 h-3 bg-setext-secondary-orange rounded-full -top-1 -right-1"></span>
+            <span className="absolute animate-ping w-3 h-3 bg-secondary-orange rounded-full -top-1 -right-1"></span>
+            <span className="absolute w-3 h-3 bg-secondary-orange rounded-full -top-1 -right-1"></span>
           </Link>
         </li>
       </ul>

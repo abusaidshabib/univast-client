@@ -1,9 +1,7 @@
+import Payroll from "../../../FinantialPortal/Payroll/Main/Payroll";
+
 const ResourceSalary = () => {
-    return (
-        <div>
-            
-        </div>
-    );
+  return <Payroll title="Staff Salary" />;
 };
 
 export default ResourceSalary;

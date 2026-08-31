@@ -18,6 +18,15 @@ export const applicationApi = createApi({
         method: "POST",
         body: data,
       }),
+      invalidatesTags: ["application"],
+    }),
+    updateApplication: builder.mutation({
+      query: ({ email, data }) => ({
+        url: `/admission?email=${email}`,
+        method: "PATCH",
+        body: data,
+      }),
+      invalidatesTags: ["application"],
     }),
     deleteApplication: builder.mutation({
       query: (email) => ({
@@ -30,6 +39,7 @@ export const applicationApi = createApi({
       query: (email) => ({
         url: `/admission?email=${email}`,
       }),
+      providesTags: ["application"],
     }),
   }),
 });
@@ -38,5 +48,6 @@ export const {
   usePostApplicationMutation,
   useGetApplicationsQuery,
   useGetApplicationByEmailQuery,
+  useUpdateApplicationMutation,
   useDeleteApplicationMutation,
 } = applicationApi;

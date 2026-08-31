@@ -142,7 +142,7 @@ const OtherInfo = () => {
           personal,
           family,
           education,
-          others,
+          others: data,
           firebaseId: result.user.uid,
         });
         sendEmail(emailData);
@@ -155,13 +155,14 @@ const OtherInfo = () => {
   useEffect(() => {
     if (isSuccess) {
       toast.success("Successfully Applied");
+      navigate("/login");
     }
 
     if (isError) {
       console.log(error);
       toast.error(error.data.message._message);
     }
-  }, [error, isError, isSuccess]);
+  }, [error, isError, isSuccess, navigate]);
 
   return (
     <form onSubmit={handleSubmit} className="font-sans text-primary-white">
