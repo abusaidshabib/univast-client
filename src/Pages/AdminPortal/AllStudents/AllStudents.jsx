@@ -3,7 +3,11 @@ import { Link } from "react-router-dom";
 import { useGetStudentsQuery } from "../../../features/student/studentApi";
 import { useGetDropoutPredictionMutation } from "../../../features/student/predictionApi";
 import { useGetInvoicesQuery } from "../../../features/finance/financeApi";
-import { buildDropoutFeatures, readPrediction } from "../../../utils/dropout";
+import {
+  buildDropoutFeatures,
+  explainDropout,
+  readPrediction,
+} from "../../../utils/dropout";
 
 const AllStudents = () => {
   const { data: students } = useGetStudentsQuery();
@@ -73,6 +77,15 @@ const AllStudents = () => {
                   <tbody className="bg-white divide-y divide-gray-200">
                     {students?.data?.map((student, i) => {
                       const result = readPrediction(prediction, i);
+                      const invoice = (invoices?.data || []).find(
+                        (row) => row.studentEmail === student.personal?.email
+                      );
+                      const explanation = result
+                        ? explainDropout(
+                            buildDropoutFeatures(student, invoice),
+                            result
+                          )
+                        : null;
                       return (
                         <tr key={student._id}>
                           <td className="px-4 py-4 text-sm font-medium text-gray-700 whitespace-nowrap">
@@ -105,15 +118,22 @@ const AllStudents = () => {
                           <td className="px-4 py-4 text-sm text-gray-500 whitespace-nowrap">
                             {student.general?.education_shift}
                           </td>
-                          <td className="px-4 py-4 text-sm whitespace-nowrap">
+                          <td className="px-4 py-4 text-sm max-w-xs">
                             {isLoading && <span>Loading...</span>}
                             {isSuccess && result && (
-                              <span className={statusClass(result.label)}>
-                                {result.label}
-                                {result.dropoutProbability != null
-                                  ? ` (${Math.round(result.dropoutProbability * 100)}% risk)`
-                                  : ""}
-                              </span>
+                              <div>
+                                <span className={statusClass(result.label)}>
+                                  {result.label}
+                                  {result.dropoutProbability != null
+                                    ? ` (${Math.round(result.dropoutProbability * 100)}% risk)`
+                                    : ""}
+                                </span>
+                                {explanation?.summary && (
+                                  <p className="pt-1 text-xs font-normal leading-5 text-gray-500">
+                                    {explanation.summary}
+                                  </p>
+                                )}
+                              </div>
                             )}
                             {!isLoading && !isSuccess && !isError && "Pending"}
                             {isError && "Unavailable"}

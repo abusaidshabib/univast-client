@@ -121,6 +121,125 @@ export const buildDropoutFeatures = (student, invoice) => {
   };
 };
 
+const gpaLabel = (datasetGrade) => (datasetGrade / 5).toFixed(1);
+
+const passRate = (approved, enrolled) =>
+  enrolled > 0 ? approved / enrolled : 0;
+
+export const explainDropout = (features, prediction) => {
+  if (!features) return { summary: "", reasons: [] };
+
+  const raising = [];
+  const lowering = [];
+  const g1 = Number(features.curricular_units_1st_sem_grade) || 0;
+  const g2 = Number(features.curricular_units_2nd_sem_grade) || 0;
+  const e1 = Number(features.curricular_units_1st_sem_enrolled) || 0;
+  const e2 = Number(features.curricular_units_2nd_sem_enrolled) || 0;
+  const a1 = Number(features.curricular_units_1st_sem_approved) || 0;
+  const a2 = Number(features.curricular_units_2nd_sem_approved) || 0;
+  const missing =
+    (Number(features.curricular_units_1st_sem_without_evaluations) || 0) +
+    (Number(features.curricular_units_2nd_sem_without_evaluations) || 0);
+  const enrolled = e1 + e2;
+  const approved = a1 + a2;
+  const avgGrade = g1 && g2 ? (g1 + g2) / 2 : g1 || g2;
+
+  if (features.debtor === 1 || features.tuition_fees_up_to_date === 0) {
+    raising.push({
+      weight: 5,
+      text: "Tuition is unpaid or overdue.",
+    });
+  } else {
+    lowering.push({
+      weight: 4,
+      text: "Tuition fees are up to date.",
+    });
+  }
+
+  if (enrolled === 0 && avgGrade === 0) {
+    raising.push({
+      weight: 5,
+      text: "No course results are posted, so the model treats academics as weak.",
+    });
+  } else if (avgGrade > 0 && avgGrade < 10) {
+    raising.push({
+      weight: 5,
+      text: `Semester GPA is about ${gpaLabel(avgGrade)}, below the 2.0 passing line.`,
+    });
+  } else if (avgGrade >= 13) {
+    lowering.push({
+      weight: 5,
+      text: `Semester GPA is about ${gpaLabel(avgGrade)}, which the model reads as strong.`,
+    });
+  } else if (avgGrade >= 10) {
+    lowering.push({
+      weight: 3,
+      text: `Semester GPA is about ${gpaLabel(avgGrade)}, at or above passing.`,
+    });
+  }
+
+  const rate = passRate(approved, enrolled);
+  if (enrolled > 0 && rate < 0.5) {
+    raising.push({
+      weight: 4,
+      text: `Passed ${approved} of ${enrolled} enrolled courses.`,
+    });
+  } else if (enrolled > 0 && rate >= 0.8) {
+    lowering.push({
+      weight: 4,
+      text: `Passed ${approved} of ${enrolled} enrolled courses.`,
+    });
+  }
+
+  if (missing >= 2) {
+    raising.push({
+      weight: 3,
+      text: `${missing} courses have no evaluation recorded.`,
+    });
+  }
+
+  if (features.scholarship_holder === 1) {
+    lowering.push({
+      weight: 2,
+      text: "Scholarship / support flag is set.",
+    });
+  }
+
+  if (features.age_at_enrollment >= 25) {
+    raising.push({
+      weight: 2,
+      text: `Age at enrollment is ${features.age_at_enrollment}.`,
+    });
+  }
+
+  raising.sort((a, b) => b.weight - a.weight);
+  lowering.sort((a, b) => b.weight - a.weight);
+
+  const risk = prediction?.dropoutProbability;
+  const high =
+    prediction?.label === "Dropout" || (risk != null && risk >= 0.45);
+  const primary = high ? raising : lowering;
+  const secondary = high ? lowering : raising;
+  const reasons = [
+    ...primary.slice(0, 3).map((item) => ({
+      kind: high ? "raises" : "lowers",
+      text: item.text,
+    })),
+    ...secondary.slice(0, 1).map((item) => ({
+      kind: high ? "lowers" : "raises",
+      text: item.text,
+    })),
+  ];
+
+  const summary = reasons
+    .filter((item) => item.kind === (high ? "raises" : "lowers"))
+    .map((item) => item.text.replace(/\.$/, ""))
+    .slice(0, 2)
+    .join(" · ");
+
+  return { summary, reasons, high };
+};
+
 export const readPrediction = (prediction, index = 0) => {
   const item = Array.isArray(prediction) ? prediction[index] : prediction;
   if (item == null) return null;
