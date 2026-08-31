@@ -1,6 +1,14 @@
 /* eslint-disable react/prop-types */
+import { getCourseTotal } from "../../../../utils/gpa";
+
 const SingleCourseResult = ({ course, i, results }) => {
-  const result = results.find((item) => item.courseCode === course.courseCode);
+  const result = results?.find((item) => item.courseCode === course.courseCode);
+  const total = result ? getCourseTotal(result) : "";
+  const grade =
+    result?.grade !== undefined && result?.grade !== null
+      ? Number(result.grade).toFixed(2)
+      : "";
+
   return (
     <tr key={course._id}>
       <td className="px-4 py-4 text-sm font-medium text-gray-700 whitespace-nowrap">
@@ -18,26 +26,22 @@ const SingleCourseResult = ({ course, i, results }) => {
         {course.credit}
       </td>
       <td className="px-4 py-4 text-sm text-center text-gray-500 whitespace-nowrap">
-        {result?.mid?.number}
+        {result?.mid?.number ?? ""}
       </td>
       <td className="px-4 py-4 text-sm text-center text-gray-500 whitespace-nowrap">
-        {result?.final?.number}
+        {result?.final?.number ?? ""}
       </td>
       <td className="px-4 py-4 text-sm text-center text-gray-500 whitespace-nowrap">
-        {result?.attendance?.number}
+        {result?.attendance?.number ?? ""}
       </td>
       <td className="px-4 py-4 text-sm text-center text-gray-500 whitespace-nowrap">
-        {result?.assessment?.number}
+        {result?.assessment?.number ?? ""}
       </td>
       <td className="px-4 py-4 text-sm text-center text-gray-500 whitespace-nowrap">
-        {(result?.mid?.number +
-          result?.final?.number +
-          result?.attendance?.number +
-          result?.assessment?.number) |
-          ""}
+        {total}
       </td>
       <td className="px-4 py-4 text-sm text-center text-gray-500 whitespace-nowrap">
-        {parseFloat(result?.grade).toFixed(2) | parseFloat(0).toFixed(2)}
+        {grade}
       </td>
     </tr>
   );

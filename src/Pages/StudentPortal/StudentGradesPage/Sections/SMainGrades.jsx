@@ -4,6 +4,7 @@ import moment from "moment";
 import { useGetStudentByEmailQuery } from "../../../../features/student/studentApi";
 import { AuthContext } from "../../../../Context/UserContext";
 import SingleCourseResult from "./SingleCourseResult";
+import { computeSemesterGpa, formatGpa } from "../../../../utils/gpa";
 
 const SMainGrades = () => {
   const [selectedSemester, setSelectedSemester] = useState("");
@@ -19,9 +20,15 @@ const SMainGrades = () => {
   const filteredCourses = studentData?.courses_taught?.find(
     (item) => item.semester === selectedSemester
   );
+  const semesterGpa = computeSemesterGpa(
+    filteredCourses?.courses,
+    studentData?.results
+  );
 
   useEffect(() => {
-    setSelectedSemester("Spring-2024");
+    if (semesters?.data?.length) {
+      setSelectedSemester(semesters.data[semesters.data.length - 1]);
+    }
   }, [semesters]);
   return (
     <div className="bg-p-white p-10 rounded-lg">
@@ -135,7 +142,7 @@ const SMainGrades = () => {
                   ))}
                 </tbody>
               </table>
-              <p className="text-right px-4 py-4">GPA : </p>
+              <p className="text-right px-4 py-4">GPA : {formatGpa(semesterGpa)}</p>
             </div>
           </div>
         </div>

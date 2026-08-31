@@ -1,54 +1,36 @@
 import { Link } from "react-router-dom";
-import teachers from "../../../../assets/admin-dashboard/teacher.webp";
-import departments from "../../../../assets/admin-dashboard/departments.svg";
-import awards from "../../../../assets/admin-dashboard/awards.png";
+import studentIcon from "../../../../assets/admin-dashboard/student.svg";
+import teachersIcon from "../../../../assets/admin-dashboard/teacher.webp";
+import departmentsIcon from "../../../../assets/admin-dashboard/departments.svg";
+import programsIcon from "../../../../assets/admin-dashboard/awards.png";
 import StudentByDeptBarChart from "../../../../Components/Buttons/StudentByDeptBarChart";
 import { FcBarChart } from "react-icons/fc";
 import GraduationRateLineChart from "../../../../Components/Buttons/GraduationRateLineChart";
 import { FcLineChart } from "react-icons/fc";
 import { useGetStudentsQuery } from "../../../../features/student/studentApi";
-import { useEffect } from "react";
+import { useGetTeachersQuery } from "../../../../features/teacher/teacherApi";
+import { useGetDepartmentsQuery } from "../../../../features/department/department";
+import { useGetProgramsQuery } from "../../../../features/programs/programApi";
+
+const countByDepartment = (students = []) => {
+  const counts = {};
+  students.forEach((student) => {
+    const key = student.departmentCode || "Other";
+    counts[key] = (counts[key] || 0) + 1;
+  });
+  const categories = Object.keys(counts);
+  return {
+    categories,
+    seriesData: categories.map((key) => counts[key]),
+  };
+};
 
 const AdminHome = () => {
   const { data: students } = useGetStudentsQuery();
-
-  const createPredictionData = (students) => {
-    const predictionData = [];
-    students?.data.forEach((student) => {
-      const data = {
-        marital: student.personal.marital,
-        application_mode: 0,
-        application_order: 0,
-        courses_taught: student.courses_taught.length,
-        education_shift: student.general.education_shift,
-        nationality: student.personal.nationality,
-        gender: student.personal.gender,
-        scholarship_holder: 0,
-        age_at_enrollment: student.admission_date, // student.personal.birth_date
-        international: 0,
-        curricular_units_1st_sem_credited: 0,
-        curricular_units_1st_sem_enrolled: 0,
-        curricular_units_1st_sem_evaluations: 0,
-        curricular_units_1st_sem_approved: 0,
-        curricular_units_1st_sem_grade: 0,
-        curricular_units_1st_sem_without_evaluations: 0,
-        curricular_units_2nd_sem_credited: 0,
-        curricular_units_2nd_sem_enrolled: 0,
-        curricular_units_2nd_sem_evaluations: 0,
-        curricular_units_2nd_sem_approved: 0,
-        curricular_units_2nd_sem_grade: 0,
-        curricular_units_2nd_sem_without_evaluations: 0,
-      };
-      predictionData.push(data);
-    });
-
-    return predictionData;
-  };
-
-  useEffect(() => {
-    const predictionData = createPredictionData(students);
-    console.log(predictionData);
-  }, [students]);
+  const { data: teachers } = useGetTeachersQuery();
+  const { data: departments } = useGetDepartmentsQuery();
+  const { data: programs } = useGetProgramsQuery();
+  const chart = countByDepartment(students?.data);
 
   return (
     <div className="p-8 bg-[#F5F5F8] min-h-[calc(100vh-80px)] text-gray-900">
@@ -63,37 +45,37 @@ const AdminHome = () => {
         <div className="bg-white rounded-xl p-6 flex justify-between items-center">
           <div>
             <p className="text-slate-500 text-lg mb-1">Students</p>
-            <p className="text-3xl font-medium">50,000+</p>
+            <p className="text-3xl font-medium">{students?.data?.length || 0}</p>
           </div>
           <div className="bg-slate-100 rounded-md">
-            <img src={students} />
+            <img src={studentIcon} alt="" />
           </div>
         </div>
         <div className="bg-white rounded-xl p-6 flex justify-between items-center">
           <div>
             <p className="text-slate-500 text-lg mb-1">Teachers</p>
-            <p className="text-3xl font-medium">150+</p>
+            <p className="text-3xl font-medium">{teachers?.data?.length || 0}</p>
           </div>
           <div className="bg-slate-100 rounded-md p-1 w-[58px]">
-            <img src={teachers} />
+            <img src={teachersIcon} alt="" />
           </div>
         </div>
         <div className="bg-white rounded-xl p-6 flex justify-between items-center">
           <div>
             <p className="text-slate-500 text-lg mb-1">Departments</p>
-            <p className="text-3xl font-medium">30+</p>
+            <p className="text-3xl font-medium">{departments?.data?.length || 0}</p>
           </div>
           <div className="bg-slate-100 rounded-md p-1 w-[58px]">
-            <img src={departments} />
+            <img src={departmentsIcon} alt="" />
           </div>
         </div>
         <div className="bg-white rounded-xl p-6 flex justify-between items-center">
           <div>
-            <p className="text-slate-500 text-lg mb-1">Awards</p>
-            <p className="text-3xl font-medium">50+</p>
+            <p className="text-slate-500 text-lg mb-1">Programs</p>
+            <p className="text-3xl font-medium">{programs?.data?.length || 0}</p>
           </div>
           <div className="bg-slate-100 rounded-md p-1 w-[58px]">
-            <img src={awards} />
+            <img src={programsIcon} alt="" />
           </div>
         </div>
       </div>
@@ -108,7 +90,10 @@ const AdminHome = () => {
             </span>
           </div>
           <div className="h-[300px] w-full">
-            <StudentByDeptBarChart />
+            <StudentByDeptBarChart
+              categories={chart.categories}
+              seriesData={chart.seriesData}
+            />
           </div>
         </div>
         <div className="p-8 bg-white rounded-xl">

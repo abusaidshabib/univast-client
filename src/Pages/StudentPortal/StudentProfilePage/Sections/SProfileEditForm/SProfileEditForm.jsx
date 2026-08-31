@@ -1,17 +1,93 @@
-import { useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { AiFillEdit } from "react-icons/ai";
+import { toast } from "react-hot-toast";
+import { AuthContext } from "../../../../../Context/UserContext";
+import {
+  useGetStudentByEmailQuery,
+  useUpdateStudentMutation,
+} from "../../../../../features/student/studentApi";
+import { uploadImageToFirebase } from "../../../../../firebase/firebase.config";
 
 const SProfileEditForm = () => {
+  const { user, resetPassword } = useContext(AuthContext);
+  const { data } = useGetStudentByEmailQuery(user?.email, { skip: !user?.email });
+  const studentData = data?.data;
+  const [updateStudent, { isLoading }] = useUpdateStudentMutation();
+  const [editing, setEditing] = useState(false);
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm();
-  const onSubmit = (data) => console.log(data);
-  console.log(errors);
 
-  const [status, setStatus] = useState(true);
+  useEffect(() => {
+    if (!studentData) return;
+    const present = studentData.personal?.address?.present_address || {};
+    reset({
+      firstname: studentData.personal?.firstName || "",
+      lastname: studentData.personal?.lastName || "",
+      marital: studentData.personal?.marital || "",
+      mobile: studentData.personal?.mobile || "",
+      "state-division": present.present_state_division || "",
+      thana: present.present_thana || "",
+      city: present.present_city || "",
+      "zip-code": present.present_zip_code || "",
+    });
+  }, [studentData, reset]);
+
+  const onSubmit = async (formData) => {
+    try {
+      let image = studentData?.personal?.image;
+      const file = formData["profile-image"]?.[0];
+      if (file) {
+        image = await uploadImageToFirebase(file);
+      }
+
+      await updateStudent({
+        email: studentData.personal.email,
+        data: {
+          personal: {
+            firstName: formData.firstname,
+            lastName: formData.lastname,
+            marital: formData.marital,
+            mobile: formData.mobile,
+            image,
+            address: {
+              present_address: {
+                present_state_division: formData["state-division"],
+                present_thana: formData.thana,
+                present_city: formData.city,
+                present_zip_code: formData["zip-code"],
+              },
+            },
+          },
+        },
+      }).unwrap();
+
+      toast.success("Profile updated");
+      setEditing(false);
+    } catch (error) {
+      toast.error(error?.data?.message || error.message || "Update failed");
+    }
+  };
+
+  const handleForgotPassword = () => {
+    const email = studentData?.personal?.email || user?.email;
+    if (!email) {
+      toast.error("No email found for this account");
+      return;
+    }
+    resetPassword(email)
+      .then(() => toast.success("Password reset email sent. Check your inbox."))
+      .catch((error) => toast.error(error.message));
+  };
+
+  const fieldClass = `w-full outline-none py-2 text-lg font-normal col-span-2 bg-transparent ${
+    editing ? "border-b-2 border-blue-600" : ""
+  }`;
+
   return (
     <form
       className="bg-white p-10 grid grid-cols-3 gap-10 rounded-lg"
@@ -19,28 +95,34 @@ const SProfileEditForm = () => {
     >
       <div className="flex justify-between items-center text-gray-900 col-span-3">
         <div>
-          <p className="text-4xl font-semibold">Apply Information</p>
+          <p className="text-4xl font-semibold">Edit Profile</p>
         </div>
         <div>
           <AiFillEdit
-            onClick={() => setStatus(!status)}
-            className={`text-2xl ${!status ? "text-blue-600" : ""} `}
+            onClick={() => setEditing(!editing)}
+            className={`text-2xl cursor-pointer ${editing ? "text-blue-600" : ""}`}
           />
         </div>
       </div>
-      <p className="col-span-3 text-lg"> If you forgot your password then click <span className="text-blue-600 underline font-bold">Forgot password</span> and check your gmail
+      <p className="col-span-3 text-lg">
+        If you forgot your password then click{" "}
+        <button
+          type="button"
+          onClick={handleForgotPassword}
+          className="text-blue-600 underline font-bold"
+        >
+          Forgot password
+        </button>{" "}
+        and check your email.
       </p>
       <div className="grid grid-cols-3 items-center border-b">
         <label className="text-lg col-span-1" htmlFor="firstname">
           First Name
         </label>
         <input
-          className={`w-full outline-none py-2 text-lg font-normal col-span-2 bg-transparent ${
-            status ? "" : "border-b-2 border-blue-600"
-          }`}
+          className={fieldClass}
           type="text"
-          disabled={status}
-          defaultValue="Golam"
+          disabled={!editing}
           {...register("firstname", { required: true })}
         />
       </div>
@@ -50,12 +132,9 @@ const SProfileEditForm = () => {
           Last Name
         </label>
         <input
-          className={`w-full outline-none py-2 text-lg font-normal col-span-2 bg-transparent ${
-            status ? "" : "border-b-2 border-blue-600"
-          }`}
+          className={fieldClass}
           type="text"
-          disabled={status}
-          defaultValue="Mehedi"
+          disabled={!editing}
           {...register("lastname", { required: true })}
         />
       </div>
@@ -65,13 +144,10 @@ const SProfileEditForm = () => {
           Marital Status
         </label>
         <input
-          className={`w-full outline-none py-2 text-lg font-normal col-span-2 bg-transparent ${
-            status ? "" : "border-b-2 border-blue-600"
-          }`}
+          className={fieldClass}
           type="text"
-          disabled={status}
-          defaultValue="married"
-          {...register("marital", { required: true })}
+          disabled={!editing}
+          {...register("marital")}
         />
       </div>
       <div className="grid grid-cols-3 items-center border-b">
@@ -79,13 +155,11 @@ const SProfileEditForm = () => {
           Email
         </label>
         <input
-          className={`w-full outline-none py-2 text-lg font-normal col-span-2 bg-transparent ${
-            status ? "" : "border-b-2 border-blue-600"
-          }`}
+          className="w-full outline-none py-2 text-lg font-normal col-span-2 bg-transparent"
           type="text"
-          disabled={status}
-          defaultValue="moiragesi@gmail.com"
-          {...register("email", { required: true })}
+          disabled
+          value={studentData?.personal?.email || ""}
+          readOnly
         />
       </div>
       <div className="grid grid-cols-3 items-center border-b">
@@ -93,13 +167,10 @@ const SProfileEditForm = () => {
           Mobile Number
         </label>
         <input
-          className={`w-full outline-none py-2 text-lg font-normal col-span-2 bg-transparent ${
-            status ? "" : "border-b-2 border-blue-600"
-          }`}
+          className={fieldClass}
           type="text"
-          disabled={status}
-          defaultValue="0123456789123"
-          {...register("mobile", { required: true })}
+          disabled={!editing}
+          {...register("mobile")}
         />
       </div>
       <div className="grid grid-cols-3 items-center border-b">
@@ -107,13 +178,11 @@ const SProfileEditForm = () => {
           Profile Image
         </label>
         <input
-          className={`w-full outline-none py-2 text-lg font-normal col-span-2 bg-transparent ${
-            status ? "" : "border-b-2 border-blue-600"
-          }`}
+          className={fieldClass}
           type="file"
           accept="image/*"
-          disabled={status}
-          {...register("profile-image", { required: true })}
+          disabled={!editing}
+          {...register("profile-image")}
         />
       </div>
       <p className="col-span-3 text-2xl underline">Present Address</p>
@@ -122,13 +191,10 @@ const SProfileEditForm = () => {
           Division
         </label>
         <input
-          className={`w-full outline-none py-2 text-lg font-normal col-span-2 bg-transparent ${
-            status ? "" : "border-b-2 border-blue-600"
-          }`}
+          className={fieldClass}
           type="text"
-          disabled={status}
-          defaultValue="Panir tanki"
-          {...register("state-division", { required: true })}
+          disabled={!editing}
+          {...register("state-division")}
         />
       </div>
       <div className="grid grid-cols-3 items-center border-b">
@@ -136,27 +202,21 @@ const SProfileEditForm = () => {
           Thana
         </label>
         <input
-          className={`w-full outline-none py-2 text-lg font-normal col-span-2 bg-transparent ${
-            status ? "" : "border-b-2 border-blue-600"
-          }`}
+          className={fieldClass}
           type="text"
-          disabled={status}
-          defaultValue="Panir tanki"
-          {...register("thana", { required: true })}
+          disabled={!editing}
+          {...register("thana")}
         />
       </div>
       <div className="grid grid-cols-3 items-center border-b">
         <label className="text-lg col-span-1" htmlFor="city">
-          city
+          City
         </label>
         <input
-          className={`w-full outline-none py-2 text-lg font-normal col-span-2 bg-transparent ${
-            status ? "" : "border-b-2 border-blue-600"
-          }`}
+          className={fieldClass}
           type="text"
-          disabled={status}
-          defaultValue="Biriyani house"
-          {...register("city", { required: true })}
+          disabled={!editing}
+          {...register("city")}
         />
       </div>
       <div className="grid grid-cols-3 items-center border-b">
@@ -164,22 +224,22 @@ const SProfileEditForm = () => {
           Zip Code
         </label>
         <input
-          className={`w-full outline-none py-2 text-lg font-normal col-span-2 bg-transparent ${
-            status ? "" : "border-b-2 border-blue-600"
-          }`}
+          className={fieldClass}
           type="text"
-          disabled={status}
-          defaultValue="Biriyani house"
-          {...register("zip-code", { required: true })}
+          disabled={!editing}
+          {...register("zip-code")}
         />
       </div>
-      {!status ? (
+      {editing && (
         <input
-          className="py-3 bg-gray-900 rounded-md text-white uppercase tracking-widest text-lg"
+          className="py-3 bg-gray-900 rounded-md text-white uppercase tracking-widest text-lg cursor-pointer disabled:opacity-60"
           type="submit"
+          disabled={isLoading}
+          value={isLoading ? "Saving..." : "Save"}
         />
-      ) : (
-        <></>
+      )}
+      {errors.firstname && (
+        <p className="col-span-3 text-red-600">First name is required.</p>
       )}
     </form>
   );

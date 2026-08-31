@@ -1,9 +1,10 @@
 import Chart from "react-apexcharts";
-const StudentByDeptBarChart = () => {
+
+const StudentByDeptBarChart = ({ seriesData, categories }) => {
   const barChartDataDailyTraffic = [
     {
       name: "Students",
-      data: [5500, 3000, 4500, 2000, 3800, 4200, 3000],
+      data: seriesData?.length ? seriesData : [0],
     },
   ];
 
@@ -28,7 +29,7 @@ const StudentByDeptBarChart = () => {
       theme: "dark",
     },
     xaxis: {
-      categories: ["CSE", "EEE", "BBA", "LAW", "PHY", "ENG", "PSY"],
+      categories: categories?.length ? categories : ["N/A"],
       show: false,
       labels: {
         show: true,

@@ -1,12 +1,15 @@
 import { useContext } from "react";
 import { toast } from "react-hot-toast";
+import moment from "moment";
 import { useGetStudentByEmailQuery } from "../../../../../features/student/studentApi";
 import { AuthContext } from "../../../../../Context/UserContext";
+import { computeStudentAcademicSummary, formatGpa } from "../../../../../utils/gpa";
 
 const SGeneralInfo = () => {
   const { user, resetPassword } = useContext(AuthContext);
   const { data } = useGetStudentByEmailQuery(user?.email);
   const studentData = data?.data;
+  const summary = computeStudentAcademicSummary(studentData);
 
   const handleResetPassword = () => {
     const email = studentData?.personal?.email || user?.email;
@@ -53,33 +56,37 @@ const SGeneralInfo = () => {
           </tr>
           <tr className="p-5 border-y">
             <td className="py-3 text-right text-primary-gray">Batch:</td>
-            <td className="py-3 pl-5">56</td>
+            <td className="py-3 pl-5">{studentData?.batch || "—"}</td>
           </tr>
           <tr className="p-5 border-y">
             <td className="py-3 text-right text-primary-gray">
               Admission Date:
             </td>
-            <td className="py-3 pl-5">{studentData?.admission_date}</td>
+            <td className="py-3 pl-5">
+              {studentData?.admission_date
+                ? moment(studentData.admission_date).format("YYYY-MM-DD")
+                : "—"}
+            </td>
           </tr>
           <tr className="p-5 border-y">
             <td className="py-3 text-right text-primary-gray">
               Student Status:
             </td>
-            <td className="py-3 pl-5">Graduating</td>
+            <td className="py-3 pl-5">{summary.status}</td>
           </tr>
           <tr className="p-5 border-y">
             <td className="py-3 text-right text-primary-gray">Total Credit:</td>
-            <td className="py-3 pl-5">161</td>
+            <td className="py-3 pl-5">{summary.totalCredit}</td>
           </tr>
           <tr className="p-5 border-y">
             <td className="py-3 text-right text-primary-gray">
               Completed Credit:
             </td>
-            <td className="py-3 pl-5">138</td>
+            <td className="py-3 pl-5">{summary.completedCredit}</td>
           </tr>
           <tr className="p-5 border-y">
             <td className="py-3 text-right text-primary-gray">Current CGPA:</td>
-            <td className="py-3 pl-5">3.58</td>
+            <td className="py-3 pl-5">{formatGpa(summary.cgpa)}</td>
           </tr>
         </table>
       </div>

@@ -12,7 +12,13 @@ export const noticeApi = createApi({
       }),
       providesTags: ["notice"],
     }),
+    getNoticeById: builder.query({
+      query: (id) => ({
+        url: `/notice?id=${id}`,
+      }),
+      providesTags: ["notice"],
+    }),
   }),
 });
 
-export const { useGetNoticesQuery } = noticeApi;
+export const { useGetNoticesQuery, useGetNoticeByIdQuery } = noticeApi;

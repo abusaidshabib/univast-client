@@ -4,6 +4,7 @@ import { baseQuery } from "../../app/baseQuery";
 export const studentApi = createApi({
   reducerPath: "studentApi",
   baseQuery,
+  tagTypes: ["student"],
   endpoints: (builder) => ({
     getStudents: builder.query({
       query: () => ({
@@ -21,11 +22,20 @@ export const studentApi = createApi({
       query: (email) => ({
         url: `/student?email=${email}`,
       }),
+      providesTags: ["student"],
     }),
     getStudentByCourse: builder.query({
       query: (courseCode) => ({
         url: `/student?courseCode=${courseCode}`,
       }),
+    }),
+    updateStudent: builder.mutation({
+      query: ({ email, data }) => ({
+        url: `/student?email=${email}`,
+        method: "PATCH",
+        body: data,
+      }),
+      invalidatesTags: ["student"],
     }),
     getStudentAttendance: builder.query({
       query: ({ semester, courseCode, studentId }) => ({
@@ -57,4 +67,5 @@ export const {
   useGetStudentByEmailQuery,
   useGetStudentByCourseQuery,
   useGetStudentAttendanceQuery,
+  useUpdateStudentMutation,
 } = studentApi;

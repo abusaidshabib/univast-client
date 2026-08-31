@@ -14,6 +14,7 @@ import Spayment from "../../Pages/StudentPortal/StudentPaymentPage/Main/Spayment
 import SProfile from "../../Pages/StudentPortal/StudentProfilePage/Main/SProfile";
 import SGeneralInfo from "../../Pages/StudentPortal/StudentProfilePage/Sections/SGeneralInfo/SGeneralInfo";
 import SPersonalInfo from "../../Pages/StudentPortal/StudentProfilePage/Sections/SPersonalInfo/SPersonalInfo";
+import SProfileEditForm from "../../Pages/StudentPortal/StudentProfilePage/Sections/SProfileEditForm/SProfileEditForm";
 import StudentRoute from "../PrivateRoutes/StudentRoute";
 
 const StudentRoutes = [
@@ -48,6 +49,10 @@ const StudentRoutes = [
           {
             path: "/student/profile/personal_information_&_parent_information",
             element: <SPersonalInfo></SPersonalInfo>,
+          },
+          {
+            path: "/student/profile/edit",
+            element: <SProfileEditForm />,
           },
         ],
       },

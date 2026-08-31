@@ -15,6 +15,9 @@ const SProfile = () => {
           <NavLink className="underline-offset-8" to="/student/profile/personal_information_&_parent_information">
             Personal & Parent Information
           </NavLink>
+          <NavLink className="underline-offset-8" to="/student/profile/edit">
+            Edit Profile
+          </NavLink>
         </nav>
         <div>
           <Outlet></Outlet>
